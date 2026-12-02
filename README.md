@@ -1,4 +1,4 @@
-<img src="icons/icon.png" align="left" width="160" hspace="16" alt="trial-results-tracker logo">
+<img src="icons/icon.png" align="left" width="128" hspace="16" alt="trial-results-tracker icon">
 
 <h3>trial-results-tracker</h3>
 

@@ -1,12 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1d2320"/>
-  <!-- a registry ledger: three rows, one posted (tick), two still due (open) -->
-  <g fill="none" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M112 152l28 28 52-56" stroke="#8ede3d"/>
-    <path d="M240 152h160" stroke="#ecedea"/>
-    <rect x="112" y="232" width="80" height="64" rx="14" stroke="#ecedea"/>
-    <path d="M240 264h160" stroke="#ecedea" opacity=".55"/>
-    <rect x="112" y="344" width="80" height="64" rx="14" stroke="#ecedea"/>
-    <path d="M240 376h120" stroke="#ecedea" opacity=".55"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+  <filter id="paint" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="3" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 0.62" result="grainA"/>
+    <feComposite in="grainA" in2="wob" operator="in" result="grainIn"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11" result="blot"/>
+    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 1.1 -0.45" result="blotA"/>
+    <feComposite in="blotA" in2="wob" operator="in" result="blotIn"/>
+    <feMerge result="painted"><feMergeNode in="wob"/><feMergeNode in="blotIn"/><feMergeNode in="grainIn"/></feMerge>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+    <feOffset dx="3" dy="8" result="sh"/>
+    <feFlood flood-color="#000" flood-opacity="0.45"/><feComposite in2="sh" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="painted"/></feMerge>
+  </filter></defs>
+  <rect width="512" height="512" rx="112" fill="#181818"/>
+  <g filter="url(#paint)">
+  <path d="M120,104 H328 Q352,104 352,128 V404 Q352,428 328,428 H120 Q96,428 96,404 V128 Q96,104 120,104 Z" fill="#9cadb5" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
+  <path d="M132,136 H316 Q328,136 328,148 V394 Q328,406 316,406 H132 Q120,406 120,394 V148 Q120,136 132,136 Z" fill="#e9ddc0" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
+  <path d="M186,80 H262 Q278,80 278,96 V116 Q278,132 262,132 H186 Q170,132 170,116 V96 Q170,80 186,80 Z" fill="#a5ae86" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
+  <path d="M158,280 L206,328 L292,222" fill="none" stroke="#3a2f28" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M158,280 L206,328 L292,222" fill="none" stroke="#a5ae86" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292,364 a76,76 0 1,0 152,0 a76,76 0 1,0 -152,0 Z" fill="#d99a80" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
+  <path d="M336,318 H400 L376,364 L400,410 H336 L360,364 Z" fill="#e9ddc0" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
+  <path d="M346,404 L368,378 L390,404 Z" fill="#d99a80" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
   </g>
 </svg>
