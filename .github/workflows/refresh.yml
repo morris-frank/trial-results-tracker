@@ -1,7 +1,8 @@
 name: Refresh
 
 # Fetch a dated ClinicalTrials.gov snapshot, publish it as Release data-<date> and
-# pin that tag in SNAPSHOT on main, then deploy it. Weekly (D9), Mondays 04:00 UTC.
+# pin that tag in SNAPSHOT on main; that push deploys
+# through Cloudflare Workers Builds. Weekly (D9), Mondays 04:00 UTC.
 #
 # GitHub disables scheduled workflows after 60 days without repository activity
 # (https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow).
@@ -52,9 +53,3 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-
-  # A GITHUB_TOKEN push triggers no workflow, so the pin commit is deployed from here.
-  deploy:
-    needs: refresh
-    uses: ./.github/workflows/deploy.yml
-    secrets: inherit

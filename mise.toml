@@ -95,7 +95,7 @@ echo "$tag" > SNAPSHOT
 '''
 
 [tasks.deploy]
-description = "Build, then upload dist/ to Cloudflare (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)"
+description = "Manual fallback: build, then upload dist/ to Cloudflare (pushes to main deploy via Workers Builds)"
 # Production names sponsors (D7 gate passed); a plain `mise run build` does not.
 env = { NAME_SPONSORS = "1" }
 run = ["mise run build", "npx --yes wrangler@4 deploy"]

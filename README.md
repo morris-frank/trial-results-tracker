@@ -86,9 +86,10 @@ The weekly pin commit is meant to count as that activity, but whether a commit m
 with `GITHUB_TOKEN` counts is **[unverified]**; if the weekly report stops arriving,
 re-enable the workflow in the Actions tab.
 
-Deployment: the `deploy` workflow runs `mise run deploy` (build, then `wrangler deploy` of
-`dist/` to Cloudflare Workers static assets) on every push to `main`, and the refresh calls it
-after its pin commit, because a `GITHUB_TOKEN` push triggers no other workflow. The build downloads the pinned release over public HTTPS (no token) and fails if
+Deployment: every push to `main`, the refresh's pin commit included, deploys through Cloudflare
+Workers Builds (the git integration on the `trial-results-tracker` Worker): it runs the production
+build (`NAME_SPONSORS=1`) into `dist/` and `npx wrangler deploy`. No repo secrets; `mise run deploy`
+is the manual fallback. The build downloads the pinned release over public HTTPS (no token) and fails if
 the download fails or the row count differs from the manifest; `build --snapshot-dir DIR`
 uses a local snapshot instead.
 
