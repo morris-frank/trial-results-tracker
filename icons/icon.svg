@@ -15,7 +15,6 @@
     <feFlood flood-color="#000" flood-opacity="0.45"/><feComposite in2="sh" operator="in" result="shadow"/>
     <feMerge><feMergeNode in="shadow"/><feMergeNode in="painted"/></feMerge>
   </filter></defs>
-  <rect width="512" height="512" rx="112" fill="#181818"/>
   <g filter="url(#paint)">
   <path d="M120,104 H328 Q352,104 352,128 V404 Q352,428 328,428 H120 Q96,428 96,404 V128 Q96,104 120,104 Z" fill="#9cadb5" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
   <path d="M132,136 H316 Q328,136 328,148 V394 Q328,406 316,406 H132 Q120,406 120,394 V148 Q120,136 132,136 Z" fill="#e9ddc0" stroke="#3a2f28" stroke-width="5" stroke-linejoin="round" />
